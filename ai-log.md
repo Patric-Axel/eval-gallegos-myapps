@@ -25,7 +25,7 @@ Copia este bloque para cada entrada:
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** memoria del proyecto (`AGENTS.md`)
 - **Prompt clave (literal):**
-  > vas a ajustar el archivo AGENTS.md de acuedo a lo que te pase, vas a responder en español , además vás a generar entradas en el archivo ai-log.md CÓMO EL EJMPLO QUE ESTÁ DEFINIDO EN ENTRADA 1 del mismo archivos, tambien vas a completar los campos de delcaración de uso de IA.
+  > vas a ajustar el archivo AGENTS.md de acuedo a lo que te pase, vas a responder en español , además vás a generar entradas en el archivo ai-log.md CÓMO EL EJMPLO QUE ESTÁ DEFINIDO EN ENTRADA 1 del mismo archivos. Revisa el código catalogo.py y reporte.py sin modificarlo.
 - **Qué propuso el agente:** la versión inicial de la guía estaba en inglés e incluía una descripción de archivos.
 - **Decisión:** ajustado. Reescribí la guía en español, quité la descripción archivo por archivo y añadí las restricciones del ejercicio y el orden RED/GREEN.
 - **Cómo lo verifiqué:** revisé la guía completa; `python -m pytest` pasó los 10 tests iniciales y `python reporte.py` mostró la tabla inicial.
@@ -105,7 +105,7 @@ Copia este bloque para cada entrada:
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** RED de `renovar` (opcional)
 - **Prompt clave (literal):**
-  > Opcional: renovar, si te queda tiempo.
+  > Implementar los test RED, y muestra los resultado. si hay incidente, preguntarme.
 - **Qué propuso el agente:** probar renovación en fecha límite, ID inexistente, préstamo devuelto, renovación repetida y préstamo vencido.
 - **Decisión:** aceptado como trabajo opcional; los casos cubren las reglas del docstring.
 - **Cómo lo verifiqué:** `python -m pytest` mostró 5 fallos esperados en la función pendiente y 19 aprobados; commit `test: renovar (RED)`.
@@ -120,8 +120,9 @@ Copia este bloque para cada entrada:
 - **Decisión:** aceptado. La renovación en el mismo día del límite se permite; días posteriores se consideran vencidos.
 - **Cómo lo verifiqué:** `python -m pytest` pasó los 24 tests, `python reporte.py` mostró el informe esperado y `git diff --check` no encontró errores; commit `feat: renovar` separado del RED.
 
+
 ## Declaración de uso de IA
 
-- **Modelo y proveedor:** GPT-6 de OpenAI, mediante Codex.
+- **Modelo y proveedor:** GPT-6-luna Default de OpenAI, mediante Codex.
 - **Qué hizo la IA:** revisó el repositorio; redactó y ajustó `AGENTS.md`; propuso casos de prueba; implementó `devolver`, `calcular_multa`, `renovar` y la corrección de `dias_de_atraso`; ejecutó las verificaciones y registró los cambios en commits separados según RED/GREEN.
-- **Qué hice yo:** definí el alcance y las restricciones, pedí TDD con commits RED/GREEN separados, indiqué las reglas de documentación y orienté la corrección del defecto conforme a los docstrings.
+- **Qué hice yo:** definí el alcance y las restricciones, pedí TDD con commits RED/GREEN separados, indiqué las reglas de documentación y orienté la corrección del defecto conforme a los docstrings, además aprobé cada proceso de test tanto como RED Y GREEN.

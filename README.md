@@ -192,15 +192,6 @@ git push
 | `/compact` | Resumir la sesión cuando se hace larga |
 | `/connect` | Conectar otro proveedor de modelos |
 
-## Restricciones
-
-- No modifiques `catalogo.py` ni `reporte.py`.
-- Solo la biblioteca estándar de Python (pytest solo para los tests).
-- Los mensajes de error deben ser exactamente los de los docstrings.
-- El dinero se maneja en céntimos enteros.
-- Nunca cambies un test para que pase.
-- No subas `prestamos.json`.
-
 ## Entregable
 
 Tu repositorio público en GitHub con:
