@@ -115,3 +115,13 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** casos de éxito en la fecha límite (extensión desde el límite anterior), ID inexistente, devolución previa, renovación repetida y préstamo vencido.
 - **Decisión:** aceptado como trabajo opcional; las condiciones siguen exactamente el docstring.
 - **Cómo lo verifiqué:** ejecutaré `python -m pytest` antes de la implementación y confirmaré que los cinco casos fallan por la función pendiente.
+
+### Entrada 10
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** GREEN de `renovar` (opcional)
+- **Prompt clave (literal):**
+  > Implementa `renovar` según sus reglas, sin modificar los tests.
+- **Qué propuso el agente:** aplicar las validaciones documentadas y sumar siete días al límite vigente, marcando `renovado`.
+- **Decisión:** aceptado. La renovación en la fecha límite sigue permitida; solo fechas posteriores se consideran vencidas.
+- **Cómo lo verifiqué:** `python -m pytest`, `python reporte.py` y `git diff --check` antes del commit GREEN.
