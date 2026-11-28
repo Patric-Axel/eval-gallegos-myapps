@@ -1,39 +1,37 @@
-# Bitácora de IA
+﻿# Bitácora de IA
 
-Esta bitácora registra cómo trabajaste con el agente durante el laboratorio: qué le pediste, qué propuso, qué decidiste y cómo lo comprobaste. No se evalúa cuánto código escribió la IA, sino tu criterio: por qué aceptaste, rechazaste o ajustaste cada propuesta. Agrega una entrada por cada paso del laboratorio, otra cada vez que deshagas un cambio del agente y otra por cada error que detectes.
+Esta bitácora registra qué se pidió al agente, qué propuso, qué se decidió y cómo se verificó. Agrega una entrada por paso y por cada error detectado.
 
 ## Plantilla
 
-Copia este bloque para cada entrada nueva:
+Copia este bloque para cada entrada:
 
 ```markdown
 ### Entrada N
 
 - **Fecha:** AAAA-MM-DD
-- **Paso del laboratorio:** (por ejemplo: memoria del proyecto, plan, RED de devolver, GREEN de devolver, error detectado)
+- **Paso del laboratorio:** (memoria del proyecto, plan, RED/GREEN o error detectado)
 - **Prompt clave (literal):**
-  > Pega aquí el prompt exacto que usaste.
-- **Qué propuso el agente:** resumen en una o dos líneas.
+  > Pega aquí el prompt exacto.
+- **Qué propuso el agente:** resumen breve.
 - **Decisión:** aceptado / rechazado / ajustado. Por qué: ...
-- **Cómo lo verifiqué:** tests (`python -m pytest`), reporte (`python reporte.py`), lectura del cambio...
+- **Cómo lo verifiqué:** comandos, pruebas y/o lectura del cambio.
 ```
 
-## Ejemplo
+## Entradas
 
 ### Entrada 1
 
-- **Fecha:** el día del laboratorio
-- **Paso del laboratorio:** memoria del proyecto (`/init`)
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** memoria del proyecto (`AGENTS.md`)
 - **Prompt clave (literal):**
-  > /init
-- **Qué propuso el agente:** creó `AGENTS.md` con un resumen del proyecto, cómo ejecutarlo y una descripción de los archivos.
-- **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
-- **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
+  > Ajusta el archivo AGENTS.md de acuerdo con estas restricciones: comandos, archivos protegidos, solo biblioteca estándar, mensajes de error exactos, céntimos enteros y no cambiar tests para que pasen. Sin descripción archivo por archivo.
+- **Qué propuso el agente:** una guía genérica en inglés con estructura de archivos y recomendaciones generales.
+- **Decisión:** ajustado. La reescribí en español, quité el inventario de archivos y añadí las reglas concretas del ejercicio, incluido el orden RED antes de GREEN.
+- **Cómo lo verifiqué:** revisé la guía completa y comprobé `python -m pytest` (10 tests pasan) y `python reporte.py` (muestra la tabla; funciones pendientes al inicio).
 
 ## Declaración de uso de IA
 
-Completa esta sección al final del examen:
-
-- **Modelo y proveedor:** (por ejemplo: el modelo y el servicio que usaste en OpenCode)
-- **Qué hizo la IA:** ...
-- **Qué hice yo:** ...
+- **Modelo y proveedor:** GPT-6 de OpenAI, mediante Codex.
+- **Qué hizo la IA:** revisó el repositorio, redactó y ajustó esta guía y la bitácora, y colaborará con las pruebas, la implementación y la verificación solicitadas.
+- **Qué hice yo:** definí el alcance, las restricciones y el flujo TDD; revisaré las propuestas, los cambios y sus resultados antes de aceptarlos.
