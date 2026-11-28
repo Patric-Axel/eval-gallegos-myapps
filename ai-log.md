@@ -95,3 +95,13 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** pruebas para préstamo no devuelto, devolución antes y en el límite, un día de atraso, el tope exacto y un valor por encima del tope.
 - **Decisión:** aceptado. Los resultados esperados se derivan del docstring y de `dias_de_atraso`, ya corregido y probado; 20 días × 50 céntimos alcanzan el tope.
 - **Cómo lo verifiqué:** `python -m pytest` debe mostrar fallos de `NotImplementedError` únicamente para la nueva función, antes de implementarla.
+
+### Entrada 8
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** GREEN de `calcular_multa`
+- **Prompt clave (literal):**
+  > Implementa `calcular_multa` para que pasen los tests. No modifiques los tests.
+- **Qué propuso el agente:** validar que haya devolución, calcular los días mediante `dias_de_atraso` y limitar la multiplicación entera al máximo configurado.
+- **Decisión:** aceptado. El cálculo conserva unidades enteras en céntimos y respeta los mensajes del docstring.
+- **Cómo lo verifiqué:** `python -m pytest`, `python reporte.py` y revisión del diff; luego registraré GREEN en un commit separado del RED.
