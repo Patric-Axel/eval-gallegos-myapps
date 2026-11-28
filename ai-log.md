@@ -75,3 +75,13 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** el reporte mostró 1 día de atraso en una devolución hecha exactamente en la fecha límite; el docstring dice que debe ser 0.
 - **Decisión:** aceptado. Agregué un test específico para la igualdad de fechas y aislaré el arreglo en su commit `fix` antes de continuar con las multas.
 - **Cómo lo verifiqué:** `python reporte.py` mostró el desfase; el nuevo `python -m pytest` debe fallar antes del arreglo.
+
+### Entrada 6
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** fix de `dias_de_atraso`
+- **Prompt clave (literal):**
+  > Corrige el defecto en `dias_de_atraso` en su origen y deja intactas las pruebas.
+- **Qué propuso el agente:** contar como cero los días cuando la devolución es en la fecha límite y usar la diferencia natural de días después del límite.
+- **Decisión:** aceptado. El cambio hace que la igualdad dé 0 y el día siguiente dé 1, tal como especifica el docstring.
+- **Cómo lo verifiqué:** el test que antes fallaba ahora pasa con `python -m pytest`; comprobé además el diff de la función.

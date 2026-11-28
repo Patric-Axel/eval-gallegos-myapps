@@ -77,9 +77,9 @@ def dias_de_atraso(fecha_limite, fecha_devolucion):
     transcurridos después de la fecha límite (límite día 10,
     devolución día 11 -> 1).
     """
-    if fecha_devolucion < fecha_limite:
+    if fecha_devolucion <= fecha_limite:
         return 0
-    return (fecha_devolucion - fecha_limite).days + 1
+    return (fecha_devolucion - fecha_limite).days
 
 
 def devolver(prestamos, id_prestamo, fecha):
@@ -92,7 +92,14 @@ def devolver(prestamos, id_prestamo, fecha):
       "El préstamo 7 ya fue devuelto".
     - Si no, guarda la fecha en "devuelto".
     """
-    raise NotImplementedError("devolver() aún no está implementada")
+    for prestamo in prestamos:
+        if prestamo["id"] != id_prestamo:
+            continue
+        if prestamo["devuelto"] is not None:
+            raise ValueError(f"El préstamo {id_prestamo} ya fue devuelto")
+        prestamo["devuelto"] = fecha
+        return prestamo
+    raise ValueError(f"No existe el préstamo {id_prestamo}")
 
 
 def calcular_multa(prestamo):
