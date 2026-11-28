@@ -35,3 +35,23 @@ Copia este bloque para cada entrada:
 - **Modelo y proveedor:** GPT-6 de OpenAI, mediante Codex.
 - **Qué hizo la IA:** revisó el repositorio, redactó y ajustó esta guía y la bitácora, y colaborará con las pruebas, la implementación y la verificación solicitadas.
 - **Qué hice yo:** definí el alcance, las restricciones y el flujo TDD; revisaré las propuestas, los cambios y sus resultados antes de aceptarlos.
+
+### Entrada 2
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** plan para `devolver` y `calcular_multa`
+- **Prompt clave (literal):**
+  > Implementar `devolver` y `calcular_multa` de `prestamos.py` con TDD, una función a la vez.
+- **Qué propuso el agente:** cubrir en `devolver` éxito, ID inexistente y duplicado; para multas, préstamo abierto, sin atraso, un día de atraso y multa limitada a S/ 10.00.
+- **Decisión:** aceptado. El plan sigue los docstrings y asegura RED antes de cada GREEN; si la prueba del caso a tiempo detecta un error en `dias_de_atraso`, se demostrará y corregirá por separado.
+- **Cómo lo verifiqué:** contrasté los casos con las reglas y límites de los docstrings antes de escribir implementación.
+
+### Entrada 3
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED de `devolver`
+- **Prompt clave (literal):**
+  > Implementa primero las pruebas de `devolver`: éxito, préstamo inexistente y préstamo ya devuelto. No implementes la función todavía.
+- **Qué propuso el agente:** tres pruebas en `test_prestamos.py`, una por cada regla del docstring.
+- **Decisión:** aceptado. Las tres fallaron con `NotImplementedError`, que confirma RED; las diez pruebas existentes siguieron pasando.
+- **Cómo lo verifiqué:** `python -m pytest` reportó 3 fallos esperados y 10 aprobados.
