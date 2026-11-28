@@ -55,3 +55,23 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** tres pruebas en `test_prestamos.py`, una por cada regla del docstring.
 - **Decisión:** aceptado. Las tres fallaron con `NotImplementedError`, que confirma RED; las diez pruebas existentes siguieron pasando.
 - **Cómo lo verifiqué:** `python -m pytest` reportó 3 fallos esperados y 10 aprobados.
+
+### Entrada 4
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** GREEN de `devolver`
+- **Prompt clave (literal):**
+  > Implementa `devolver` para que pasen los tests. No modifiques los tests.
+- **Qué propuso el agente:** buscar el ID, rechazar devoluciones duplicadas y registrar/devolver el préstamo encontrado.
+- **Decisión:** aceptado. La implementación conserva los mensajes literales del docstring y no altera los tests.
+- **Cómo lo verifiqué:** `python -m pytest` y `python reporte.py`; revisaré también el diff antes del commit.
+
+### Entrada 5
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** error detectado en `dias_de_atraso`
+- **Prompt clave (literal):**
+  > Corrige en su origen cualquier error provisto: primero agrega un test que lo demuestre, comprueba el fallo y no cambies el test para que pase.
+- **Qué propuso el agente:** el reporte mostró 1 día de atraso en una devolución hecha exactamente en la fecha límite; el docstring dice que debe ser 0.
+- **Decisión:** aceptado. Agregué un test específico para la igualdad de fechas y aislaré el arreglo en su commit `fix` antes de continuar con las multas.
+- **Cómo lo verifiqué:** `python reporte.py` mostró el desfase; el nuevo `python -m pytest` debe fallar antes del arreglo.
