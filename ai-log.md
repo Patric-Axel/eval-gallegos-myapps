@@ -105,3 +105,13 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** validar que haya devolución, calcular los días mediante `dias_de_atraso` y limitar la multiplicación entera al máximo configurado.
 - **Decisión:** aceptado. El cálculo conserva unidades enteras en céntimos y respeta los mensajes del docstring.
 - **Cómo lo verifiqué:** `python -m pytest`, `python reporte.py` y revisión del diff; luego registraré GREEN en un commit separado del RED.
+
+### Entrada 9
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED de `renovar` (opcional)
+- **Prompt clave (literal):**
+  > Si queda tiempo, implementa `renovar` con TDD y un commit RED antes del GREEN, cubriendo las reglas de su docstring.
+- **Qué propuso el agente:** casos de éxito en la fecha límite (extensión desde el límite anterior), ID inexistente, devolución previa, renovación repetida y préstamo vencido.
+- **Decisión:** aceptado como trabajo opcional; las condiciones siguen exactamente el docstring.
+- **Cómo lo verifiqué:** ejecutaré `python -m pytest` antes de la implementación y confirmaré que los cinco casos fallan por la función pendiente.

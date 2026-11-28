@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from prestamos import calcular_multa, devolver, dias_de_atraso, prestar
+from prestamos import calcular_multa, devolver, dias_de_atraso, prestar, renovar
 
 HOY = date(2026, 11, 2)
 
@@ -153,3 +153,35 @@ def test_calcular_multa_aplica_tope_de_1000_centimos():
     sobre_tope = prestamo(8, "L8", "Ana Quispe", devuelto=date(2026, 12, 3))
     assert calcular_multa(justo_en_tope) == 1000
     assert calcular_multa(sobre_tope) == 1000
+
+
+def test_renovar_extiende_desde_el_limite_anterior_y_marca_renovado():
+    actual = prestamo(7, "L7", "Ana Quispe")
+    resultado = renovar([actual], 7, date(2026, 11, 3))
+    assert resultado is actual
+    assert actual["fecha_limite"] == date(2026, 11, 10)
+    assert actual["renovado"] is True
+
+
+def test_renovar_id_inexistente_da_error():
+    with pytest.raises(ValueError, match="No existe el préstamo 7"):
+        renovar([], 7, date(2026, 11, 2))
+
+
+def test_renovar_prestamo_devuelto_da_error():
+    actual = prestamo(7, "L7", "Ana Quispe", devuelto=date(2026, 11, 2))
+    with pytest.raises(ValueError, match="El préstamo 7 ya fue devuelto"):
+        renovar([actual], 7, date(2026, 11, 2))
+
+
+def test_renovar_prestamo_ya_renovado_da_error():
+    actual = prestamo(7, "L7", "Ana Quispe")
+    actual["renovado"] = True
+    with pytest.raises(ValueError, match="El préstamo 7 ya se renovó una vez"):
+        renovar([actual], 7, date(2026, 11, 2))
+
+
+def test_renovar_prestamo_vencido_da_error():
+    actual = prestamo(7, "L7", "Ana Quispe")
+    with pytest.raises(ValueError, match="El préstamo 7 está vencido y no se puede renovar"):
+        renovar([actual], 7, date(2026, 11, 4))
