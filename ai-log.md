@@ -25,103 +25,103 @@ Copia este bloque para cada entrada:
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** memoria del proyecto (`AGENTS.md`)
 - **Prompt clave (literal):**
-  > Ajusta el archivo AGENTS.md de acuerdo con estas restricciones: comandos, archivos protegidos, solo biblioteca estándar, mensajes de error exactos, céntimos enteros y no cambiar tests para que pasen. Sin descripción archivo por archivo.
-- **Qué propuso el agente:** una guía genérica en inglés con estructura de archivos y recomendaciones generales.
-- **Decisión:** ajustado. La reescribí en español, quité el inventario de archivos y añadí las reglas concretas del ejercicio, incluido el orden RED antes de GREEN.
-- **Cómo lo verifiqué:** revisé la guía completa y comprobé `python -m pytest` (10 tests pasan) y `python reporte.py` (muestra la tabla; funciones pendientes al inicio).
-
-## Declaración de uso de IA
-
-- **Modelo y proveedor:** GPT-6 de OpenAI, mediante Codex.
-- **Qué hizo la IA:** revisó el repositorio, redactó y ajustó esta guía y la bitácora, y colaborará con las pruebas, la implementación y la verificación solicitadas.
-- **Qué hice yo:** definí el alcance, las restricciones y el flujo TDD; revisaré las propuestas, los cambios y sus resultados antes de aceptarlos.
+  > vas a ajustar el archivo AGENTS.md de acuedo a lo que te pase, vas a responder en español , además vás a generar entradas en el archivo ai-log.md CÓMO EL EJMPLO QUE ESTÁ DEFINIDO EN ENTRADA 1 del mismo archivos, tambien vas a completar los campos de delcaración de uso de IA.
+- **Qué propuso el agente:** la versión inicial de la guía estaba en inglés e incluía una descripción de archivos.
+- **Decisión:** ajustado. Reescribí la guía en español, quité la descripción archivo por archivo y añadí las restricciones del ejercicio y el orden RED/GREEN.
+- **Cómo lo verifiqué:** revisé la guía completa; `python -m pytest` pasó los 10 tests iniciales y `python reporte.py` mostró la tabla inicial.
 
 ### Entrada 2
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** plan para `devolver` y `calcular_multa`
 - **Prompt clave (literal):**
-  > Implementar `devolver` y `calcular_multa` de `prestamos.py` con TDD, una función a la vez.
-- **Qué propuso el agente:** cubrir en `devolver` éxito, ID inexistente y duplicado; para multas, préstamo abierto, sin atraso, un día de atraso y multa limitada a S/ 10.00.
-- **Decisión:** aceptado. El plan sigue los docstrings y asegura RED antes de cada GREEN; si la prueba del caso a tiempo detecta un error en `dias_de_atraso`, se demostrará y corregirá por separado.
-- **Cómo lo verifiqué:** contrasté los casos con las reglas y límites de los docstrings antes de escribir implementación.
+  > Obligatorio: implementar devolver y calcular_multa de prestamos.py con TDD, una función a la vez.
+- **Qué propuso el agente:** cubrir éxito y errores para `devolver`; y préstamo abierto, sin atraso, un día de atraso y tope monetario para las multas.
+- **Decisión:** aceptado. El plan cubre las reglas del docstring y mantiene RED antes de GREEN. También contemplé demostrar y corregir por separado el defecto encontrado en la función auxiliar.
+- **Cómo lo verifiqué:** contrasté los casos con las reglas y límites de los docstrings antes de implementar.
 
 ### Entrada 3
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** RED de `devolver`
 - **Prompt clave (literal):**
-  > Implementa primero las pruebas de `devolver`: éxito, préstamo inexistente y préstamo ya devuelto. No implementes la función todavía.
-- **Qué propuso el agente:** tres pruebas en `test_prestamos.py`, una por cada regla del docstring.
-- **Decisión:** aceptado. Las tres fallaron con `NotImplementedError`, que confirma RED; las diez pruebas existentes siguieron pasando.
-- **Cómo lo verifiqué:** `python -m pytest` reportó 3 fallos esperados y 10 aprobados.
+  > El RED y el GREEN van en commits separados, y cada RED va antes de su GREEN.
+- **Qué propuso el agente:** tres pruebas para devolución correcta, ID inexistente y devolución duplicada.
+- **Decisión:** aceptado. Las tres fallaron con `NotImplementedError`, y las diez pruebas iniciales siguieron pasando.
+- **Cómo lo verifiqué:** `python -m pytest` reportó 3 fallos esperados y 10 aprobados; commit `test: devolver (RED)`.
 
 ### Entrada 4
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** GREEN de `devolver`
 - **Prompt clave (literal):**
-  > Implementa `devolver` para que pasen los tests. No modifiques los tests.
-- **Qué propuso el agente:** buscar el ID, rechazar devoluciones duplicadas y registrar/devolver el préstamo encontrado.
-- **Decisión:** aceptado. La implementación conserva los mensajes literales del docstring y no altera los tests.
-- **Cómo lo verifiqué:** `python -m pytest` y `python reporte.py`; revisaré también el diff antes del commit.
+  > Obligatorio: implementar devolver y calcular_multa de prestamos.py con TDD, una función a la vez.
+- **Qué propuso el agente:** buscar el préstamo por ID, rechazar devoluciones duplicadas y actualizar/devolver el préstamo encontrado.
+- **Decisión:** aceptado. La implementación conserva los mensajes exactos del docstring y no cambia las pruebas.
+- **Cómo lo verifiqué:** `python -m pytest` (13 aprobados), `python reporte.py` y revisión del diff; commit `feat: devolver`.
 
 ### Entrada 5
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** error detectado en `dias_de_atraso`
 - **Prompt clave (literal):**
-  > Corrige en su origen cualquier error provisto: primero agrega un test que lo demuestre, comprueba el fallo y no cambies el test para que pase.
-- **Qué propuso el agente:** el reporte mostró 1 día de atraso en una devolución hecha exactamente en la fecha límite; el docstring dice que debe ser 0.
-- **Decisión:** aceptado. Agregué un test específico para la igualdad de fechas y aislaré el arreglo en su commit `fix` antes de continuar con las multas.
-- **Cómo lo verifiqué:** `python reporte.py` mostró el desfase; el nuevo `python -m pytest` debe fallar antes del arreglo.
+  > Nunca cambies un test para que pase.
+- **Qué propuso el agente:** el reporte evidenció que devolver en la fecha límite contaba erróneamente como un día de atraso.
+- **Decisión:** corregir en origen. Agregué un test que demuestra la discrepancia con el docstring y confirmé que fallaba antes del fix.
+- **Cómo lo verifiqué:** `python reporte.py` mostró el desfase; `python -m pytest` falló únicamente en el nuevo caso de igualdad de fechas. Commit RED `test: fecha límite sin atraso (RED)`.
 
 ### Entrada 6
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** fix de `dias_de_atraso`
 - **Prompt clave (literal):**
-  > Corrige el defecto en `dias_de_atraso` en su origen y deja intactas las pruebas.
-- **Qué propuso el agente:** contar como cero los días cuando la devolución es en la fecha límite y usar la diferencia natural de días después del límite.
-- **Decisión:** aceptado. El cambio hace que la igualdad dé 0 y el día siguiente dé 1, tal como especifica el docstring.
-- **Cómo lo verifiqué:** el test que antes fallaba ahora pasa con `python -m pytest`; comprobé además el diff de la función.
+  > Nunca cambies un test para que pase.
+- **Qué propuso el agente:** contar cero días en la fecha límite y usar la diferencia de fechas para devoluciones posteriores.
+- **Decisión:** aceptado. Es el comportamiento indicado por el docstring; el día posterior cuenta como un día.
+- **Cómo lo verifiqué:** `python -m pytest` pasó los 14 tests tras el fix; commit `fix: corregir días de atraso en fecha límite`.
 
 ### Entrada 7
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** RED de `calcular_multa`
 - **Prompt clave (literal):**
-  > Escribe pruebas para `calcular_multa`: errores y límites del docstring, incluido el máximo de 1000 céntimos. No modifiques `prestamos.py`.
-- **Qué propuso el agente:** pruebas para préstamo no devuelto, devolución antes y en el límite, un día de atraso, el tope exacto y un valor por encima del tope.
-- **Decisión:** aceptado. Los resultados esperados se derivan del docstring y de `dias_de_atraso`, ya corregido y probado; 20 días × 50 céntimos alcanzan el tope.
-- **Cómo lo verifiqué:** `python -m pytest` debe mostrar fallos de `NotImplementedError` únicamente para la nueva función, antes de implementarla.
+  > python -m pytest todo en verde, incluidos tus tests de devolver y calcular_multa, con los casos límite que indican los docstrings.
+- **Qué propuso el agente:** pruebas para préstamo sin devolver, devolución temprana y en el límite, un día de atraso, el tope exacto y un valor sobre el tope.
+- **Decisión:** aceptado. Los resultados se derivan del docstring y de `dias_de_atraso`, ya corregida; 20 días por 50 céntimos alcanzan el máximo.
+- **Cómo lo verifiqué:** `python -m pytest` mostró 5 fallos esperados de `NotImplementedError` y 14 aprobados; commit `test: calcular_multa (RED)`.
 
 ### Entrada 8
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** GREEN de `calcular_multa`
 - **Prompt clave (literal):**
-  > Implementa `calcular_multa` para que pasen los tests. No modifiques los tests.
-- **Qué propuso el agente:** validar que haya devolución, calcular los días mediante `dias_de_atraso` y limitar la multiplicación entera al máximo configurado.
-- **Decisión:** aceptado. El cálculo conserva unidades enteras en céntimos y respeta los mensajes del docstring.
-- **Cómo lo verifiqué:** `python -m pytest`, `python reporte.py` y revisión del diff; luego registraré GREEN en un commit separado del RED.
+  > El RED y el GREEN van en commits separados, y cada RED va antes de su GREEN.
+- **Qué propuso el agente:** rechazar préstamos abiertos, calcular días con `dias_de_atraso` y limitar el resultado entero a 1000 céntimos.
+- **Decisión:** aceptado. El cálculo usa céntimos enteros y conserva el mensaje de error del docstring.
+- **Cómo lo verifiqué:** `python -m pytest` pasó los 19 tests, `python reporte.py` mostró los montos esperados y revisé el diff; commit `feat: calcular_multa` separado del RED.
 
 ### Entrada 9
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** RED de `renovar` (opcional)
 - **Prompt clave (literal):**
-  > Si queda tiempo, implementa `renovar` con TDD y un commit RED antes del GREEN, cubriendo las reglas de su docstring.
-- **Qué propuso el agente:** casos de éxito en la fecha límite (extensión desde el límite anterior), ID inexistente, devolución previa, renovación repetida y préstamo vencido.
-- **Decisión:** aceptado como trabajo opcional; las condiciones siguen exactamente el docstring.
-- **Cómo lo verifiqué:** ejecutaré `python -m pytest` antes de la implementación y confirmaré que los cinco casos fallan por la función pendiente.
+  > Opcional: renovar, si te queda tiempo.
+- **Qué propuso el agente:** probar renovación en fecha límite, ID inexistente, préstamo devuelto, renovación repetida y préstamo vencido.
+- **Decisión:** aceptado como trabajo opcional; los casos cubren las reglas del docstring.
+- **Cómo lo verifiqué:** `python -m pytest` mostró 5 fallos esperados en la función pendiente y 19 aprobados; commit `test: renovar (RED)`.
 
 ### Entrada 10
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** GREEN de `renovar` (opcional)
 - **Prompt clave (literal):**
-  > Implementa `renovar` según sus reglas, sin modificar los tests.
-- **Qué propuso el agente:** aplicar las validaciones documentadas y sumar siete días al límite vigente, marcando `renovado`.
-- **Decisión:** aceptado. La renovación en la fecha límite sigue permitida; solo fechas posteriores se consideran vencidas.
-- **Cómo lo verifiqué:** `python -m pytest`, `python reporte.py` y `git diff --check` antes del commit GREEN.
+  > El RED y el GREEN van en commits separados, y cada RED va antes de su GREEN.
+- **Qué propuso el agente:** validar las condiciones del docstring, sumar siete días al límite vigente y marcar `renovado`.
+- **Decisión:** aceptado. La renovación en el mismo día del límite se permite; días posteriores se consideran vencidos.
+- **Cómo lo verifiqué:** `python -m pytest` pasó los 24 tests, `python reporte.py` mostró el informe esperado y `git diff --check` no encontró errores; commit `feat: renovar` separado del RED.
+
+## Declaración de uso de IA
+
+- **Modelo y proveedor:** GPT-6 de OpenAI, mediante Codex.
+- **Qué hizo la IA:** revisó el repositorio; redactó y ajustó `AGENTS.md`; propuso casos de prueba; implementó `devolver`, `calcular_multa`, `renovar` y la corrección de `dias_de_atraso`; ejecutó las verificaciones y registró los cambios en commits separados según RED/GREEN.
+- **Qué hice yo:** definí el alcance y las restricciones, pedí TDD con commits RED/GREEN separados, indiqué las reglas de documentación y orienté la corrección del defecto conforme a los docstrings.
