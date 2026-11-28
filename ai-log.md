@@ -85,3 +85,13 @@ Copia este bloque para cada entrada:
 - **Qué propuso el agente:** contar como cero los días cuando la devolución es en la fecha límite y usar la diferencia natural de días después del límite.
 - **Decisión:** aceptado. El cambio hace que la igualdad dé 0 y el día siguiente dé 1, tal como especifica el docstring.
 - **Cómo lo verifiqué:** el test que antes fallaba ahora pasa con `python -m pytest`; comprobé además el diff de la función.
+
+### Entrada 7
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED de `calcular_multa`
+- **Prompt clave (literal):**
+  > Escribe pruebas para `calcular_multa`: errores y límites del docstring, incluido el máximo de 1000 céntimos. No modifiques `prestamos.py`.
+- **Qué propuso el agente:** pruebas para préstamo no devuelto, devolución antes y en el límite, un día de atraso, el tope exacto y un valor por encima del tope.
+- **Decisión:** aceptado. Los resultados esperados se derivan del docstring y de `dias_de_atraso`, ya corregido y probado; 20 días × 50 céntimos alcanzan el tope.
+- **Cómo lo verifiqué:** `python -m pytest` debe mostrar fallos de `NotImplementedError` únicamente para la nueva función, antes de implementarla.
